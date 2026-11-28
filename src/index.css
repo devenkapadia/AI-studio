@@ -1,0 +1,100 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+::selection {
+  background: #f7d44a;
+  color: #101114;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2d35 transparent;
+}
+
+@layer components {
+  .label {
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-mute/50 outline-none transition-colors focus:border-yellow/70;
+  }
+  textarea.input {
+    @apply resize-y leading-relaxed;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-surface2 px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:border-mute/50 hover:bg-line disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-yellow bg-yellow px-3.5 py-2 text-[13px] font-bold text-bg transition-colors hover:bg-[#ffe27a] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] text-mute transition-colors hover:bg-surface2 hover:text-ink;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-[11px] text-mute;
+  }
+  .h-display {
+    font-family: 'Archivo Variable', Inter, sans-serif;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------------------- reel canvas utilities ---------------------- */
+.reel-font {
+  font-family: 'Archivo Variable', 'Inter Variable', Inter, sans-serif;
+}
+.reel-condensed {
+  font-family: 'Archivo Variable', Inter, sans-serif;
+  font-stretch: 75%;
+}
+.reel-mono {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+/* Recording mode: no cursor chrome */
+body.recording {
+  cursor: none;
+  overflow: hidden;
+}
+body.recording.show-cursor {
+  cursor: default;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: blink 0.9s steps(1) infinite;
+}
