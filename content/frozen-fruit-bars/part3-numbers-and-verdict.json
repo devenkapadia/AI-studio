@@ -1,0 +1,223 @@
+{
+  "title": "Frozen Chocolate Fruit Bars — Part 3: Numbers & Verdict",
+  "scenes": [
+    {
+      "text": "₹199 ka product bechne ka matlab ₹199 profit nahi hota!",
+      "onScreen": "₹199 SALE ≠ ₹199 PROFIT",
+      "type": "hook",
+      "visual": "big_number",
+      "animation": "number_counter",
+      "highlights": [
+        "profit"
+      ],
+      "duration": 5,
+      "direction": "Counter hits ₹199, then a red strike-through on 'PROFIT'.",
+      "bigNumber": {
+        "prefix": "₹",
+        "value": 199,
+        "suffix": "",
+        "decimals": 0,
+        "label": "SELLING PRICE",
+        "sublabel": "That is revenue. Not profit.",
+        "tone": "bad"
+      }
+    },
+    {
+      "text": "Chalo ek pack lete hain. Production cost estimate: ₹88. Fruit ₹18, chocolate ₹32, packaging ₹12, aur labour, wastage, overhead ₹26.",
+      "onScreen": "PRODUCTION: ₹88\nFruit 18 · Chocolate 32 · Packaging 12 · Labour/waste/overhead 26",
+      "type": "data",
+      "visual": "financial",
+      "animation": "graph",
+      "source": "ESTIMATE — illustrative costs, not supplier quotations (₹18+32+12+26 = ₹88)",
+      "duration": 14,
+      "direction": "Unit economics template: stacked bar builds to ₹88. Keep the ESTIMATE tag visible the whole time.",
+      "finance": {
+        "kind": "unit_economics",
+        "title": "PRODUCTION COST PER PACK",
+        "price": 190,
+        "items": [
+          {
+            "label": "Fruit",
+            "value": 18
+          },
+          {
+            "label": "Chocolate",
+            "value": 32
+          },
+          {
+            "label": "Packaging",
+            "value": 12
+          },
+          {
+            "label": "Labour / wastage / overhead",
+            "value": 26
+          }
+        ],
+        "isEstimate": true,
+        "note": "Illustrative estimates, not supplier quotations. ₹190 is an assumed mid-point of ₹179–₹199."
+      }
+    },
+    {
+      "text": "Ab becha kaise? Payment charges ₹4, delivery ₹25, customer acquisition ₹20. Ye ₹49 aur gaye.",
+      "onScreen": "+ Payment ₹4\n+ Delivery ₹25\n+ Acquiring a customer ₹20\n= ₹137 total",
+      "type": "data",
+      "visual": "financial",
+      "animation": "graph",
+      "source": "ESTIMATE — ₹88 + ₹4 + ₹25 + ₹20 = ₹137 variable cost per pack",
+      "duration": 11,
+      "direction": "Bars keep stacking on top of the ₹88 to ₹137. Running total counter on the right.",
+      "finance": {
+        "kind": "unit_economics",
+        "title": "ALL VARIABLE COSTS PER PACK",
+        "price": 190,
+        "items": [
+          {
+            "label": "Fruit",
+            "value": 18
+          },
+          {
+            "label": "Chocolate",
+            "value": 32
+          },
+          {
+            "label": "Packaging",
+            "value": 12
+          },
+          {
+            "label": "Labour / wastage / overhead",
+            "value": 26
+          },
+          {
+            "label": "Payment",
+            "value": 4
+          },
+          {
+            "label": "Delivery",
+            "value": 25
+          },
+          {
+            "label": "Customer acquisition",
+            "value": 20
+          }
+        ],
+        "isEstimate": true,
+        "note": "Illustrative estimates. Excludes fixed costs and tax."
+      }
+    },
+    {
+      "text": "Price ₹179 se ₹199 ke beech maan lete hain. Beech ka ₹190 lein, to ek pack se bachte hain sirf ₹53.",
+      "onScreen": "₹190 − ₹137 = ₹53 per pack",
+      "type": "reveal",
+      "visual": "big_number",
+      "animation": "number_counter",
+      "highlights": [
+        "₹53"
+      ],
+      "source": "ESTIMATE — at ₹199 contribution is ₹62; at ₹179 it is ₹42. ₹190 is an assumed mid-point.",
+      "duration": 11,
+      "direction": "Counter drops from ₹190 to ₹53. Small chip below: '₹179 → ₹42 | ₹199 → ₹62'.",
+      "bigNumber": {
+        "prefix": "₹",
+        "value": 53,
+        "suffix": "",
+        "decimals": 0,
+        "label": "LEFT PER PACK",
+        "sublabel": "₹190 price − ₹137 costs. Estimate.",
+        "tone": "neutral"
+      }
+    },
+    {
+      "text": "Aur ye ₹53 bhi fixed costs, tax aur baaki kharchon se pehle ka hai.",
+      "onScreen": "BEFORE fixed costs, tax and other expenses",
+      "type": "claim",
+      "visual": "animated_text",
+      "animation": "typewriter",
+      "highlights": [
+        "pehle"
+      ],
+      "duration": 6,
+      "direction": "Text appears over the ₹53 number, which shrinks slightly."
+    },
+    {
+      "text": "₹45,000 wapas lane ke liye lagbhag 849 packs chahiye. Ye investment recovery hai, asli break-even nahi.",
+      "onScreen": "₹45,000 ÷ ₹53 ≈ 850 PACKS",
+      "type": "data",
+      "visual": "financial",
+      "animation": "graph",
+      "highlights": [
+        "850 packs"
+      ],
+      "source": "ESTIMATE — investment recovery only, not true operating break-even",
+      "duration": 11,
+      "direction": "Break-even template: fixed cost 45,000, price 190, variable cost 137. Label the line 'INVESTMENT RECOVERY'.",
+      "spoken": "₹45,000 wapas lane ke liye lagbhag 850 packs chahiye. Ye investment recovery hai, asli break-even nahi.",
+      "finance": {
+        "kind": "break_even",
+        "title": "INVESTMENT RECOVERY (NOT TRUE BREAK-EVEN)",
+        "price": 190,
+        "variableCost": 137,
+        "fixedCost": 45000,
+        "isEstimate": true,
+        "note": "Illustrative ₹45,000 pilot. Recovers the investment only; ignores tax and other costs."
+      }
+    },
+    {
+      "text": "Matlab 100 customers ek baar kharide, to bhi kaafi door hain. Isiliye repeat orders matter karte hain.",
+      "onScreen": "100 customers × 1 pack ≈ 100 packs\nNeed ≈ 850",
+      "type": "explanation",
+      "visual": "comparison",
+      "animation": "comparison",
+      "highlights": [
+        "repeat orders"
+      ],
+      "duration": 9,
+      "direction": "Two bars: 100 packs vs 849 packs. Repeat-purchase arrows fill the gap.",
+      "comparison": {
+        "leftTitle": "ONE-TIME BUYERS",
+        "rightTitle": "NEEDED",
+        "rows": [
+          {
+            "label": "Packs",
+            "left": "≈ 100",
+            "right": "≈ 850"
+          },
+          {
+            "label": "What closes the gap",
+            "left": "—",
+            "right": "Repeat orders"
+          }
+        ]
+      }
+    },
+    {
+      "text": "To verdict? Chhote local D2C business ke taur pe test karne layak hai. Lekin quality, repeat demand aur unit economics prove hone se pehle scale mat karo.",
+      "onScreen": "VERDICT: WORTH TESTING SMALL.\nDON'T SCALE UNTIL PROVEN.",
+      "type": "verdict",
+      "visual": "verdict",
+      "animation": "zoom_in",
+      "highlights": [
+        "scale mat karo"
+      ],
+      "duration": 13,
+      "direction": "Verdict scorecard with three checks: Quality / Repeat demand / Unit economics, each marked 'TO VALIDATE'. Do not use a score that implies certainty.",
+      "scorecard": {
+        "title": "VERDICT",
+        "items": [],
+        "verdict": "maybe",
+        "verdictLabel": "TEST SMALL"
+      }
+    },
+    {
+      "text": "Agli baar ek aur viral business ka reality check. Tab tak, business sirf product nahi hota. Numbers hota hai.",
+      "onScreen": "A BUSINESS IS NUMBERS, NOT JUST A PRODUCT.\nNEXT: ANOTHER VIRAL IDEA",
+      "type": "cta",
+      "visual": "face_camera_overlay",
+      "animation": "fade_slide",
+      "highlights": [
+        "Numbers"
+      ],
+      "duration": 8,
+      "direction": "Face cam sign-off, then an end card teasing the next series episode. Pin disclaimer: 'All figures are illustrative estimates.'"
+    }
+  ]
+}

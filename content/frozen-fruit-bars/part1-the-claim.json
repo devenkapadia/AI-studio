@@ -1,0 +1,209 @@
+{
+  "title": "Frozen Chocolate Fruits — Part 1: The Reality Check",
+  "scenes": [
+    {
+      "text": "Pehle ye video dekho. Sirf ₹50,000 lagao, business shuru karo aur mahine ke ₹2–3 lakh se bhi zyada kamao!",
+      "onScreen": "INVEST ₹50K. EARN ₹2–3 LAKHS?",
+      "type": "hook",
+      "visual": "claim",
+      "animation": "fade_slide",
+      "highlights": [
+        "₹50K",
+        "₹2–3"
+      ],
+      "source": "UNVERIFIED — viral earnings claim",
+      "duration": 6,
+      "direction": "Show the reference video claiming low investment and high earnings. Highlight the investment and earning figures. (To use a real clip: change the scene visual to Full-screen video and attach the file.)",
+      "claim": {
+        "handle": "@viral.business",
+        "platform": "Instagram",
+        "stat": "UNVERIFIED INCOME CLAIM"
+      }
+    },
+    {
+      "text": "Instagram pe toh ye business literally 2 minute ka lagta hai. Lekin asli game suno.",
+      "onScreen": "THE REEL VS THE REALITY",
+      "type": "reveal",
+      "visual": "face_camera_overlay",
+      "animation": "keyword_highlight",
+      "highlights": [
+        "REALITY"
+      ],
+      "duration": 5,
+      "direction": "Face camera. Slightly sarcastic expression. Hard cut after the first sentence."
+    },
+    {
+      "text": "Ab agar India mein ye business launch karna hai, toh teen major problems hain.",
+      "onScreen": "3 PROBLEMS YOU NEED TO SOLVE",
+      "type": "explanation",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "3 PROBLEMS"
+      ],
+      "duration": 4,
+      "direction": "Show three numbered problems appearing one by one.",
+      "list": {
+        "style": "numbered",
+        "title": "REALITY CHECK",
+        "items": [
+          {
+            "text": "Cold chain",
+            "detail": ""
+          },
+          {
+            "text": "Recipe",
+            "detail": ""
+          },
+          {
+            "text": "Indian market",
+            "detail": ""
+          }
+        ]
+      },
+      "manualReveal": true
+    },
+    {
+      "text": "Problem number one: Cold chain.\n\nProduct freezer se niklega, packaging hogi, delivery partner aayega, dark store jayega aur phir customer tak pahunchega. Is poore process mein agar chocolate melt ho gayi ya product thaw hokar dobara freeze hua, toh premium dessert ka experience khatam.\n\nAur quick-commerce warehouse mein freezing aur temperature maintain karne ki responsibility kaun lega? Main khud Amul ki ice cream order karta hoon, toh kabhi-kabhi woh bhi pighli hui milti hai.\n\nChalo, maan lete hain ki aap ise cloud kitchen ya home business ki tarah shuru karte ho. Toh aapko ghar par hi proper freezing aur storage ka arrangement karna padega.\n\nAur ye aisa product nahi hai jo order aane ke baad banana shuru kar doge, jaise most cloud kitchens mein hota hai. Iske liye product pehle se ready aur properly frozen hona chahiye, kyunki customer ko quick delivery chahiye.",
+      "onScreen": "PROBLEM 1: COLD CHAIN",
+      "type": "explanation",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "COLD CHAIN"
+      ],
+      "source": "PERSONAL OBSERVATION — Amul ice cream example",
+      "duration": 25,
+      "direction": "Show the entire delivery journey using animated arrows. Cut to melting ice cream footage when mentioning Amul. Then show a home freezer and pre-prepared frozen products.",
+      "list": {
+        "style": "numbered",
+        "title": "THE JOURNEY",
+        "items": [
+          {
+            "text": "Freezing",
+            "detail": ""
+          },
+          {
+            "text": "Packaging",
+            "detail": ""
+          },
+          {
+            "text": "Delivery partner",
+            "detail": ""
+          },
+          {
+            "text": "Dark store",
+            "detail": ""
+          },
+          {
+            "text": "Customer",
+            "detail": ""
+          }
+        ]
+      },
+      "manualReveal": true
+    },
+    {
+      "text": "Problem number two: Recipe.\n\nMaine jitni bhi reels dekhi hain, unmein mostly yahi bataya gaya hai ki IndiaMART se chocolate compound khareedo, melt karo aur fruits pe daal do.\n\nLekin ismein aapka koi unique ingredient ya secret recipe toh hai hi nahi. Ye toh koi bhi ghar par try kar sakta hai, bina ₹400–500 kharch kiye.\n\nAur kyunki ismein fresh fruits involve hain, toh aapko fruit freshness, moisture, temperature aur packaging ka dhyan rakhna padega. Saath hi, har baar same taste aur quality maintain karni hogi, taaki customers dobara order karein.",
+      "onScreen": "PROBLEM 2: RECIPE",
+      "type": "explanation",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "RECIPE"
+      ],
+      "source": "ASSUMPTION — ₹400-500 home-trial cost is a rough estimate",
+      "duration": 20,
+      "direction": "Show IndiaMART chocolate compound, melting chocolate, dipping fruits and the final product. Then show a comparison of homemade versus branded products. Highlight the lack of differentiation.",
+      "list": {
+        "style": "cross",
+        "title": "CAN ANYONE REPLICATE YOUR PRODUCT?",
+        "items": [
+          {
+            "text": "No unique ingredient",
+            "detail": "Chocolate compound + fruit"
+          },
+          {
+            "text": "No secret recipe",
+            "detail": "Anyone can try it at home"
+          },
+          {
+            "text": "Fresh fruit is fussy",
+            "detail": "Freshness, moisture, temperature, packaging"
+          },
+          {
+            "text": "Same taste, every batch",
+            "detail": "Or customers will not reorder"
+          }
+        ]
+      },
+      "manualReveal": true
+    },
+    {
+      "text": "Problem number three: Indian market.\n\nCreators bolte hain ki US mein ye business chal raha hai aur India mein abhi koi nahi kar raha.\n\nLekin US ke market ko India se directly compare nahi kar sakte.\n\nIndia mein gifting ki baat aati hai, especially festive season mein, toh log abhi bhi mithai ke boxes prefer karte hain, jaise kaju katli.\n\nToh ho sakta hai ki ₹300 ki ek chocolate-coated fruit bar ke badle customer desi ghee ki mithai khareedna zyada prefer kare.",
+      "onScreen": "PROBLEM 3: INDIAN MARKET",
+      "type": "explanation",
+      "visual": "comparison",
+      "animation": "comparison",
+      "highlights": [
+        "INDIAN MARKET"
+      ],
+      "source": "ASSUMPTION — creator view, not market data",
+      "duration": 17,
+      "direction": "Show US frozen chocolate fruit products followed by Indian festive gifting visuals. Compare a premium chocolate fruit bar with a traditional kaju katli gift box.",
+      "comparison": {
+        "leftTitle": "₹300 FRUIT BAR",
+        "rightTitle": "KAJU KATLI BOX",
+        "rows": [
+          {
+            "label": "Market",
+            "left": "Works in the US",
+            "right": "India is different"
+          },
+          {
+            "label": "Gifting",
+            "left": "New, unproven",
+            "right": "Familiar, trusted"
+          },
+          {
+            "label": "Festive season",
+            "left": "Not yet a habit",
+            "right": "The default"
+          },
+          {
+            "label": "Customer choice",
+            "left": "Premium dessert",
+            "right": "Desi ghee mithai?"
+          }
+        ]
+      },
+      "manualReveal": true
+    },
+    {
+      "text": "Matlab product viral hona aur profitable hona, dono alag cheezein hain.\n\nMain ye nahi keh raha ki ye business impossible hai. Lekin Instagram pe jitna aasan lag raha hai, reality mein utna aasan nahi hai.",
+      "onScreen": "VIRAL ≠ PROFITABLE\nNOT IMPOSSIBLE. NOT EASY.",
+      "type": "lesson",
+      "visual": "face_camera_overlay",
+      "animation": "keyword_highlight",
+      "highlights": [
+        "VIRAL",
+        "PROFITABLE",
+        "NOT EASY."
+      ],
+      "duration": 9,
+      "direction": "Back to face camera. Calm, confident delivery. Pause between viral and profitable."
+    },
+    {
+      "text": "Ab agar aap ready ho in challenges ko solve karke ye business shuru karne ke liye, toh next part mein main iska actual roadmap bataunga.\n\nKaunse milestones achieve karne hain, kitna invest karna hai aur kab business ko next level pe le jaana hai.\n\nToh Part 2 ke liye follow kar lo!",
+      "onScreen": "PART 2: THE ACTUAL BUSINESS ROADMAP",
+      "type": "cta",
+      "visual": "face_camera_overlay",
+      "animation": "fade_slide",
+      "highlights": [
+        "ACTUAL BUSINESS ROADMAP"
+      ],
+      "duration": 11,
+      "direction": "End with direct eye contact. Show a teaser of a milestone roadmap with investment, testing and scaling stages. Finish with a Part 2 end card."
+    }
+  ]
+}

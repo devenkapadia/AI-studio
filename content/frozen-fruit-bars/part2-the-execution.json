@@ -1,0 +1,207 @@
+{
+  "title": "Frozen Chocolate Fruit Bars — Part 2: The Execution",
+  "scenes": [
+    {
+      "text": "Instagram pe business start karna easy hai. Lekin customer ko dobara khareedne ke liye convince karna?",
+      "onScreen": "STARTING IS EASY.\nBEING REORDERED IS NOT.",
+      "type": "hook",
+      "visual": "face_camera_overlay",
+      "animation": "word_reveal",
+      "highlights": [
+        "dobara"
+      ],
+      "duration": 7,
+      "direction": "Face cam, dry delivery. Pause before 'dobara'."
+    },
+    {
+      "text": "Chalo ek lean pilot banate hain, Bengaluru mein. Budget: ₹45,000. Ye estimate hai, supplier quotation nahi.",
+      "onScreen": "₹45,000",
+      "type": "data",
+      "visual": "big_number",
+      "animation": "number_counter",
+      "highlights": [
+        "estimate"
+      ],
+      "source": "ESTIMATE — illustrative pilot budget, not a supplier quotation",
+      "duration": 8,
+      "direction": "Big counter to ₹45,000 with an 'ESTIMATE' tag and sublabel 'Illustrative — verify with real quotes'.",
+      "bigNumber": {
+        "prefix": "₹",
+        "value": 45000,
+        "suffix": "",
+        "decimals": 0,
+        "label": "LEAN PILOT BUDGET",
+        "sublabel": "ESTIMATE — illustrative, not a supplier quotation",
+        "tone": "neutral"
+      }
+    },
+    {
+      "text": "Isme aate hain: freezer, ingredients, packaging, equipment, aur sabse zaroori, testing.",
+      "onScreen": "Freezer · Ingredients · Packaging · Equipment · TESTING",
+      "type": "explanation",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "testing"
+      ],
+      "source": "ESTIMATE — add your own verified line items in the Studio if you want a cost split",
+      "duration": 8,
+      "direction": "Use the 'Animated cost breakdown' template. Enter your own verified line items. Every bar gets the ESTIMATE tag.",
+      "list": {
+        "style": "dots",
+        "title": "WHAT THE ₹45,000 HAS TO COVER",
+        "items": [
+          {
+            "text": "Freezer"
+          },
+          {
+            "text": "Ingredients"
+          },
+          {
+            "text": "Packaging"
+          },
+          {
+            "text": "Equipment"
+          },
+          {
+            "text": "Testing batches"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Pehle manufacturing. Fruit ki quality, chocolate coating, freezing, shelf life. Bech ne se pehle kai batches test karo, sirf ek nahi.",
+      "onScreen": "TEST MANY BATCHES. NOT JUST ONE.",
+      "type": "explanation",
+      "visual": "product_image",
+      "animation": "zoom_in",
+      "highlights": [
+        "kai batches"
+      ],
+      "duration": 10,
+      "direction": "B-roll: batches in a freezer, thawed test bar, cracked vs clean coating. Keep it visual, no food-science jargon on screen."
+    },
+    {
+      "text": "Food safety aur shelf life validate karo. FSSAI registration aur labelling bhi dekhni padegi.",
+      "onScreen": "FSSAI · LABELLING · SHELF LIFE",
+      "type": "explanation",
+      "visual": "list",
+      "animation": "fade_slide",
+      "source": "FACT TO VERIFY — check current FSSAI licensing category and requirements for your scale",
+      "duration": 8,
+      "direction": "Three-item checklist with tick marks. Small footer: 'Check current FSSAI rules for your category.'",
+      "list": {
+        "style": "check",
+        "title": "BEFORE YOU SELL",
+        "items": [
+          {
+            "text": "Food safety",
+            "detail": "Validate before commercial sales"
+          },
+          {
+            "text": "Shelf life",
+            "detail": "Test it, do not guess"
+          },
+          {
+            "text": "FSSAI + labelling",
+            "detail": "Check current rules for your category"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Phir packaging aur delivery. Insulated box, temperature control, aur chhota delivery radius. Cold chain toot gayi, to customer ko mila sirf soggy fruit.",
+      "onScreen": "Cold chain breaks = soggy fruit",
+      "type": "reveal",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "Cold chain"
+      ],
+      "duration": 11,
+      "direction": "Split: a perfect bar vs one that arrived melted/wet. Delivery-radius pin on a Bengaluru map.",
+      "list": {
+        "style": "cross",
+        "title": "WHERE THE COLD CHAIN BREAKS",
+        "items": [
+          {
+            "text": "No insulated packaging"
+          },
+          {
+            "text": "No temperature control"
+          },
+          {
+            "text": "Delivery radius too wide"
+          },
+          {
+            "text": "Delay on the road"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Customers kahan se aayenge? Instagram, sampling, local cafés, WhatsApp. Pehla target: 100 paying customers.",
+      "onScreen": "FIRST TARGET:\n100 PAYING CUSTOMERS",
+      "type": "data",
+      "visual": "big_number",
+      "animation": "number_counter",
+      "highlights": [
+        "paying"
+      ],
+      "source": "ASSUMPTION — validation target, not a market statistic",
+      "duration": 9,
+      "direction": "Counter to 100. Icons for Instagram, WhatsApp, café. Tag: 'ASSUMPTION'.",
+      "bigNumber": {
+        "prefix": "",
+        "value": 100,
+        "suffix": "",
+        "decimals": 0,
+        "label": "FIRST TARGET",
+        "sublabel": "Paying customers — a validation target, not a statistic",
+        "tone": "neutral"
+      }
+    },
+    {
+      "text": "Free sample khane wale customer nahi hote. Paise dene wale hote hain. Aur repeat order hi proof hai ki product kaam karta hai.",
+      "onScreen": "PAID ORDER > LIKE\nREPEAT ORDER > PAID ORDER",
+      "type": "lesson",
+      "visual": "list",
+      "animation": "fade_slide",
+      "highlights": [
+        "repeat order"
+      ],
+      "duration": 10,
+      "direction": "Ladder graphic: Like → Free sample → Paid order → Repeat order. Last rung lights up.",
+      "list": {
+        "style": "numbered",
+        "title": "WHAT ACTUALLY COUNTS",
+        "items": [
+          {
+            "text": "Likes"
+          },
+          {
+            "text": "Free samples"
+          },
+          {
+            "text": "Paid orders"
+          },
+          {
+            "text": "Repeat orders"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Ye sab karne ke baad bhi ek sawal bachta hai: ek pack bechne pe bachta kitna hai? Part 3 mein numbers dekhte hain.",
+      "onScreen": "SO... HOW MUCH IS LEFT PER PACK?\nPART 3: THE NUMBERS",
+      "type": "cta",
+      "visual": "face_camera_overlay",
+      "animation": "fade_slide",
+      "highlights": [
+        "bachta kitna"
+      ],
+      "duration": 8,
+      "direction": "Face cam. Raise a ₹199 pack to camera, then lower it slowly. Part 3 end-card."
+    }
+  ]
+}
