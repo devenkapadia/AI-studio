@@ -5,6 +5,10 @@ import type { SceneCtx } from './Frame';
 import { FaceCameraScene, MediaScene, SplitScene, TextScene } from './layouts/basic';
 import { BigNumberScene, ClaimScene, ComparisonScene, GraphScene, ListScene, MapScene, TimelineScene, VerdictScene } from './layouts/data';
 import { FinancialScene } from './layouts/finance';
+import { BeforeAfterScene, HeadlineScene, ProsConsScene, QuoteScene, RatingScene } from './layouts/statement';
+import { DecisionTreeScene, FlywheelScene, FunnelScene, ProcessFlowScene } from './layouts/flow';
+import { CostStackScene, MatrixScene, RiskMatrixScene } from './layouts/numbers';
+import { EvidenceBoardScene, ProductBreakdownScene } from './layouts/proof';
 import type { SeriesId } from '@/types';
 
 export function SceneView({ scene, ctx }: { scene: Scene; ctx: SceneCtx }) {
@@ -41,6 +45,34 @@ export function SceneView({ scene, ctx }: { scene: Scene; ctx: SceneCtx }) {
       return <VerdictScene scene={scene} ctx={ctx} />;
     case 'map':
       return <MapScene scene={scene} ctx={ctx} />;
+    case 'headline':
+      return <HeadlineScene scene={scene} ctx={ctx} />;
+    case 'quote':
+      return <QuoteScene scene={scene} ctx={ctx} />;
+    case 'process_flow':
+      return <ProcessFlowScene scene={scene} ctx={ctx} />;
+    case 'funnel':
+      return <FunnelScene scene={scene} ctx={ctx} />;
+    case 'flywheel':
+      return <FlywheelScene scene={scene} ctx={ctx} />;
+    case 'pros_cons':
+      return <ProsConsScene scene={scene} ctx={ctx} />;
+    case 'matrix':
+      return <MatrixScene scene={scene} ctx={ctx} />;
+    case 'cost_stack':
+      return <CostStackScene scene={scene} ctx={ctx} />;
+    case 'decision_tree':
+      return <DecisionTreeScene scene={scene} ctx={ctx} />;
+    case 'risk_matrix':
+      return <RiskMatrixScene scene={scene} ctx={ctx} />;
+    case 'product_breakdown':
+      return <ProductBreakdownScene scene={scene} ctx={ctx} />;
+    case 'evidence_board':
+      return <EvidenceBoardScene scene={scene} ctx={ctx} />;
+    case 'rating':
+      return <RatingScene scene={scene} ctx={ctx} />;
+    case 'before_after':
+      return <BeforeAfterScene scene={scene} ctx={ctx} />;
     default:
       return <TextScene scene={scene} ctx={ctx} />;
   }
