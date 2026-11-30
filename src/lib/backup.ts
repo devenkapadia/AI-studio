@@ -2,6 +2,7 @@ import { dbGetAll } from './db';
 import { useStore } from '@/store/useStore';
 import type { AssetMeta, Project, Question, ScriptTemplate, Settings } from '@/types';
 
+/** `app` and the IndexedDB name keep the original id 'business-actually' on purpose: renaming them would orphan saved data and old backups. */
 interface BackupFile {
   app: 'business-actually';
   version: 1;
@@ -61,13 +62,13 @@ export async function exportBackup(includeAssets = true): Promise<number> {
     assets,
   };
   const stamp = new Date().toISOString().slice(0, 10);
-  download(`business-actually-backup-${stamp}.json`, JSON.stringify(file), 'application/json');
+  download(`business-unfiltered-backup-${stamp}.json`, JSON.stringify(file), 'application/json');
   return s.projects.length;
 }
 
 export async function importBackup(text: string, mode: 'replace' | 'merge'): Promise<{ projects: number; assets: number }> {
   const data = JSON.parse(text) as BackupFile;
-  if (data.app !== 'business-actually' || !Array.isArray(data.projects)) throw new Error('Not a BUSINESS, ACTUALLY backup file.');
+  if (data.app !== 'business-actually' || !Array.isArray(data.projects)) throw new Error('Not a BUSINESS UNFILTERED backup file.');
   const store = useStore.getState();
 
   let assetCount = 0;

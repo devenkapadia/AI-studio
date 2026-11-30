@@ -308,7 +308,8 @@ export interface DecisionNode {
 }
 export interface DecisionTreeData {
   question: string;
-  branches: (DecisionNode & { followUp: string; children: DecisionNode[] })[];
+  /** Answers to the root question. A branch's `outcome` is either a result or a follow-up question whose answers are `children`. */
+  branches: (DecisionNode & { children: DecisionNode[] })[];
 }
 export interface RiskMatrixData {
   title: string;
@@ -382,6 +383,8 @@ export interface Scene {
   source: string;
   /** List / comparison / timeline only: items appear one at a time on a key press instead of on a timer. */
   manualReveal?: boolean;
+  /** Timed reveal: seconds from scene start at which item 1, 2, 3… appear. Ignored when manualReveal is on. */
+  revealAt?: number[];
   evidence?: Evidence;
   finance?: FinanceData;
   timeline?: TimelineEvent[];
@@ -405,6 +408,14 @@ export interface SourceRef {
   note: string;
 }
 
+/** A recorded or uploaded voice-over for a reel. The audio blob lives in IndexedDB (`blobs`) under `assetId`. */
+export interface VoiceRef {
+  assetId: string;
+  name: string;
+  /** length in seconds */
+  duration: number;
+}
+
 export interface Reel {
   id: string;
   part: number;
@@ -413,6 +424,7 @@ export interface Reel {
   status: Status;
   scriptTitle: string;
   scenes: Scene[];
+  voice?: VoiceRef;
   caption: string;
   sources: SourceRef[];
   publishedAt?: string;
@@ -516,7 +528,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showTeleprompter: true,
   showChrome: true,
   showEvidenceChips: true,
-  creatorHandle: '@businessactually',
+  creatorHandle: '@businessunfilteredbydeven',
 };
 
 export const ASSET_FOLDERS = [

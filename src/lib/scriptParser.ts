@@ -1,10 +1,13 @@
-import type { AnimationStyle, Scene, SceneRole, VisualType } from '@/types';
+import type { AnimationStyle, LayoutData, Scene, SceneRole, TransitionStyle, VisualType } from '@/types';
 import { createScene, estimateDuration, newFinance, VISUAL_META } from './scenes';
 import { uid } from './ids';
+import { LAYOUTS, NEW_LAYOUT_IDS } from './layouts/registry';
+import { coerce } from './layouts/schema';
+import { rawDataFor, TRANSITIONS, validateRawScene } from './layouts/validate';
 
-const ROLES: SceneRole[] = ['hook', 'explanation', 'question', 'claim', 'reveal', 'data', 'comparison', 'verdict', 'lesson', 'cta'];
+export const ROLES: SceneRole[] = ['hook', 'explanation', 'question', 'claim', 'reveal', 'data', 'comparison', 'verdict', 'lesson', 'cta'];
 const VISUALS = Object.keys(VISUAL_META) as VisualType[];
-const ANIMS: AnimationStyle[] = [
+export const ANIMS: AnimationStyle[] = [
   'fade_slide',
   'word_reveal',
   'typewriter',
@@ -16,6 +19,11 @@ const ANIMS: AnimationStyle[] = [
   'timeline',
   'comparison',
   'graph',
+  'sequence',
+  'pop',
+  'stack',
+  'radial',
+  'wipe_compare',
 ];
 
 const VISUAL_ALIASES: Record<string, VisualType> = {
@@ -35,21 +43,53 @@ const VISUAL_ALIASES: Record<string, VisualType> = {
   calculation: 'financial',
   finance: 'financial',
   scorecard: 'verdict',
+  // P1 layouts
+  title: 'headline',
+  heading: 'headline',
+  testimonial: 'quote',
+  flow: 'process_flow',
+  process: 'process_flow',
+  steps: 'process_flow',
+  processflow: 'process_flow',
+  loop: 'flywheel',
+  growth_loop: 'flywheel',
+  pros_and_cons: 'pros_cons',
+  proscons: 'pros_cons',
+  quadrant: 'matrix',
+  two_by_two: 'matrix',
+  '2x2': 'matrix',
+  cost_breakdown: 'cost_stack',
+  costs: 'cost_stack',
+  coststack: 'cost_stack',
+  tree: 'decision_tree',
+  decisiontree: 'decision_tree',
+  risk: 'risk_matrix',
+  riskmatrix: 'risk_matrix',
+  anatomy: 'product_breakdown',
+  breakdown: 'product_breakdown',
+  productbreakdown: 'product_breakdown',
+  evidence: 'evidence_board',
+  proof: 'evidence_board',
+  evidenceboard: 'evidence_board',
+  score: 'rating',
+  stars: 'rating',
+  before_and_after: 'before_after',
+  beforeafter: 'before_after',
 };
 
-const norm = (v: unknown) => String(v ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+export const norm = (v: unknown) => String(v ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
 
-function asVisual(v: unknown): VisualType | undefined {
+export function asVisual(v: unknown): VisualType | undefined {
   const n = norm(v);
   if (!n) return undefined;
   if ((VISUALS as string[]).includes(n)) return n as VisualType;
   return VISUAL_ALIASES[n];
 }
-function asRole(v: unknown): SceneRole | undefined {
+export function asRole(v: unknown): SceneRole | undefined {
   const n = norm(v);
   return (ROLES as string[]).includes(n) ? (n as SceneRole) : undefined;
 }
-function asAnim(v: unknown): AnimationStyle | undefined {
+export function asAnim(v: unknown): AnimationStyle | undefined {
   const n = norm(v);
   return (ANIMS as string[]).includes(n) ? (n as AnimationStyle) : undefined;
 }
@@ -213,17 +253,28 @@ function applyStructured(scene: Scene, s: Record<string, unknown>, warnings: str
   if (Array.isArray(s.timeline)) {
     scene.timeline = s.timeline.filter(isObj).map((e) => ({ id: uid(), date: str(e.date), title: str(e.title), detail: str(e.detail) }));
   }
+  if (isObj(s.map)) {
+    const m = s.map;
+    scene.map = {
+      area: str(m.area),
+      city: str(m.city),
+      note: str(m.note),
+      pins: arr(m.pins).filter(isObj).map((p) => ({ id: uid(), label: str(p.label), kind: pick(p.kind, ['target', 'competitor', 'supplier'] as const, 'competitor') })),
+    };
+  }
 
-  const needs: Partial<Record<VisualType, [keyof Scene, string]>> = {
-    comparison: ['comparison', 'comparison'],
-    list: ['list', 'list'],
-    big_number: ['bigNumber', 'bigNumber'],
-    financial: ['finance', 'finance'],
-    graph: ['graph', 'graph'],
-    timeline: ['timeline', 'timeline'],
-  };
-  const need = needs[scene.visual];
-  if (need && !scene[need[0]]) warnings.push(`Scene ${n}: visual "${scene.visual}" needs a "${need[1]}" object, otherwise it renders empty.`);
+  // P1 layouts: data is kept under scene.layoutData[<layout id>], normalised against the registry schema.
+  const ld: LayoutData = {};
+  for (const id of NEW_LAYOUT_IDS) {
+    const raw = rawDataFor(LAYOUTS[id], s);
+    if (raw !== undefined && raw !== null) (ld as Record<string, unknown>)[id] = coerce(LAYOUTS[id].data!.schema, raw, { ids: 'uid' });
+  }
+  if (Object.keys(ld).length) scene.layoutData = ld;
+
+  // Registry-driven validation (all layouts). Advisory only: it adds warnings, it never drops a scene.
+  for (const issue of validateRawScene(s, scene.visual)) {
+    if (issue.level !== 'info') warnings.push(`Scene ${n}: ${issue.message}`);
+  }
 }
 
 export function parseScriptJson(raw: string): JsonParseResult {
@@ -263,6 +314,10 @@ export function parseScriptJson(raw: string): JsonParseResult {
 
     const anim = asAnim(s.animation ?? s.anim);
     if ((s.animation ?? s.anim) && !anim) warnings.push(`Scene ${i + 1}: unknown animation "${str(s.animation ?? s.anim)}".`);
+    const trRaw = s.transition ?? s.transition_in ?? s.transitionIn;
+    const tr = norm(trRaw);
+    const transition = (TRANSITIONS as string[]).includes(tr) ? (tr as TransitionStyle) : undefined;
+    if (trRaw && !transition) warnings.push(`Scene ${i + 1}: unknown transition "${str(trRaw)}" (use ${TRANSITIONS.join(', ')}).`);
     const dur = Number(s.duration);
     const hl = s.highlights ?? s.highlight;
     const highlights = Array.isArray(hl) ? hl.map(str).filter(Boolean) : typeof hl === 'string' && hl ? hl.split(',').map((x) => x.trim()).filter(Boolean) : [];
@@ -275,6 +330,7 @@ export function parseScriptJson(raw: string): JsonParseResult {
       onScreen,
       direction: str(s.direction ?? s.visual_direction ?? s.visualDirection ?? s.note),
       animation: anim ?? VISUAL_META[visual].defaultAnim,
+      transition: transition ?? LAYOUTS[visual].defaultTransition,
       duration: Number.isFinite(dur) && dur > 0 ? dur : estimateDuration(spoken || onScreen),
       highlights,
       source: str(s.source),
@@ -287,6 +343,11 @@ export function parseScriptJson(raw: string): JsonParseResult {
     applyStructured(scene, s, warnings, i + 1);
     const mr = s.manualReveal ?? s.manual_reveal ?? s.manual;
     if (mr === true || norm(mr) === 'true') scene.manualReveal = true;
+    const ra = s.revealAt ?? s.reveal_at;
+    if (Array.isArray(ra)) {
+      const times = ra.map(Number).filter((x) => Number.isFinite(x) && x >= 0);
+      if (times.length) scene.revealAt = times;
+    }
     scenes.push(scene);
   });
 
@@ -304,11 +365,13 @@ export function scenesToJson(title: string, scenes: Scene[]): string {
         type: s.role,
         visual: s.visual,
         animation: s.animation,
+        transition: s.transition,
         duration: s.duration,
         direction: s.direction || undefined,
         highlights: s.highlights.length ? s.highlights : undefined,
         source: s.source || undefined,
         manualReveal: s.manualReveal || undefined,
+        revealAt: s.revealAt?.length ? s.revealAt : undefined,
         comparison: s.comparison,
         list: s.list,
         bigNumber: s.bigNumber,
@@ -317,6 +380,8 @@ export function scenesToJson(title: string, scenes: Scene[]): string {
         finance: s.finance,
         graph: s.graph,
         timeline: s.timeline,
+        map: s.map,
+        ...(s.layoutData ?? {}),
       })),
     },
     null,
