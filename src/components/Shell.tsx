@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BookOpen, FileEdit, FolderKanban, Images, LayoutDashboard, Megaphone, Plus, Settings as SettingsIcon } from 'lucide-react';
+import { BookOpen, Clapperboard, FileEdit, FolderKanban, Images, LayoutDashboard, LayoutGrid, Megaphone, Plus, Settings as SettingsIcon } from 'lucide-react';
 import { SERIES } from '@/data/series';
 import { useStore } from '@/store/useStore';
 import { SavedIndicator } from './ui';
@@ -11,6 +11,8 @@ const nav = [
   { to: '/projects', label: 'All Projects', icon: FolderKanban },
   { to: '/research', label: 'Research Library', icon: BookOpen },
   { to: '/assets', label: 'Asset Library', icon: Images },
+  { to: '/layouts', label: 'Layout Gallery', icon: LayoutGrid },
+  { to: '/intro', label: 'Intro Studio', icon: Clapperboard },
   { to: '/drafts', label: 'Drafts', icon: FileEdit },
   { to: '/published', label: 'Published Content', icon: Megaphone },
 ];
@@ -19,9 +21,9 @@ export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <div className="h-display leading-none" style={{ fontStretch: '100%' }}>
       <div className={`${size === 'lg' ? 'text-[44px]' : 'text-[19px]'} font-black tracking-tight`}>
-        BUSINESS,
+        BUSINESS
         <br />
-        ACTUALLY<span className="text-yellow">.</span>
+        UNFILTERED<span className="text-yellow">.</span>
       </div>
     </div>
   );

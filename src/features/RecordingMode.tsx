@@ -4,6 +4,7 @@ import { useProject, useStore } from '@/store/useStore';
 import { ReelCanvas } from '@/engine/Canvas';
 import { Stage } from '@/engine/Stage';
 import { usePlayer } from '@/engine/usePlayer';
+import { useVoiceAudio } from '@/engine/useVoiceAudio';
 
 /**
  * Recording Mode: only the 9:16 canvas. No navigation, no editor chrome.
@@ -16,7 +17,8 @@ export default function RecordingMode() {
   const settings = useStore((s) => s.settings);
   const navigate = useNavigate();
   const scenes = reel?.scenes ?? [];
-  const player = usePlayer(scenes, { loop: false });
+  const audio = useVoiceAudio(reel?.voice);
+  const player = usePlayer(scenes, { loop: false, audio });
   const [hint, setHint] = useState(true);
   const cursorTimer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -85,7 +87,8 @@ export default function RecordingMode() {
           <br />A restart · F fullscreen · Esc exit · H hide this
           <br />
           Scene {player.index + 1}/{player.count} · {player.playing ? 'playing' : 'paused'}
-          {player.manual && <span className="text-yellow"> · revealed {player.step}/{player.stepTotal}</span>}
+          {(player.manual || player.timed) && <span className="text-yellow"> · revealed {player.step}/{player.stepTotal}{player.timed ? ' (timed)' : ''}</span>}
+          {audio && <span className="text-yellow"> · voice-over on</span>}
           <div className="mt-1 text-[10.5px]">Press F, then screen-record. Hide this panel with H first.</div>
         </div>
       )}

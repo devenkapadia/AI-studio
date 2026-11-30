@@ -1,9 +1,14 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ImagePlus, Plus, Trash2, X } from 'lucide-react';
 import type { ComparisonData, FinanceData, GraphData, LabeledNumber, ListData, MapData, MediaRef, Scene, ScorecardData, TimelineEvent } from '@/types';
 import { Field, NumInput } from '@/components/ui';
 import { MediaPickerModal, Thumb } from '@/components/AssetPicker';
-import { ANIM_META, FINANCE_META, newFinance, revealCount, ROLE_LABEL, VISUAL_META } from '@/lib/scenes';
+import SchemaForm from './SchemaForm';
+import { blankLayoutData, CATEGORIES, exampleLayoutData, LAYOUT_LIST, LAYOUTS, NEW_LAYOUT_IDS } from '@/lib/layouts/registry';
+import { TRANSITIONS, validateScene } from '@/lib/layouts/validate';
+import type { NewLayoutId } from '@/types';
+import { ANIM_META, FINANCE_META, newFinance, revealCount, revealLabels, ROLE_LABEL, VISUAL_META } from '@/lib/scenes';
+import { evenReveal, round1 } from '@/lib/voice';
 import { uid } from '@/lib/ids';
 import { breakEven } from '@/lib/finance';
 import { inr } from '@/lib/format';
@@ -387,14 +392,100 @@ function MapEditor({ m, onChange }: { m: MapData; onChange: (m: MapData) => void
 
 /* ------------------------------ main inspector --------------------- */
 
-const SELECT_VISUAL = (Object.keys(VISUAL_META) as VisualType[]).map((v) => ({ v, label: VISUAL_META[v].label }));
+const isNewLayout = (v: VisualType): v is NewLayoutId => (NEW_LAYOUT_IDS as string[]).includes(v);
 
-export default function SceneInspector({ scene, onChange, compact }: { scene: Scene; onChange: Patch; compact?: boolean }) {
+/** Schema-driven editor for the 14 layouts that keep their data in scene.layoutData. */
+function NewLayoutEditor({ scene, onChange }: { scene: Scene; onChange: Patch }) {
+  const id = scene.visual as NewLayoutId;
+  const def = LAYOUTS[id];
+  const value = (scene.layoutData as Record<string, unknown> | undefined)?.[id] ?? blankLayoutData(id);
+  const set = (v: unknown) => onChange({ layoutData: { ...(scene.layoutData ?? {}), [id]: v } });
+  return (
+    <Section title={def.label}>
+      <div className="flex gap-2">
+        <button className="btn-ghost" onClick={() => set(exampleLayoutData(id))}>
+          Load example data
+        </button>
+        <button className="btn-ghost" onClick={() => set(blankLayoutData(id))}>
+          Clear
+        </button>
+      </div>
+      {def.data && <SchemaForm schema={def.data.schema} value={value} onChange={set} />}
+    </Section>
+  );
+}
+
+function IssuesPanel({ scene }: { scene: Scene }) {
+  const issues = validateScene(scene);
+  if (!issues.length) return null;
+  const color = { error: 'text-red', warn: 'text-amber-400', info: 'text-mute' } as const;
+  return (
+    <Section title={`Checks (${issues.filter((i) => i.level !== 'info').length})`} defaultOpen={issues.some((i) => i.level !== 'info')}>
+      <ul className="flex flex-col gap-1 text-[12px]">
+        {issues.map((i, n) => (
+          <li key={n} className={color[i.level]}>
+            <b className="uppercase">{i.level}</b> {i.message}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** How the items of a list / comparison / timeline scene appear: all at once, on a key press, or at set times. */
+function RevealEditor({ scene, onChange, now }: { scene: Scene; onChange: Patch; now?: number }) {
+  const labels = revealLabels(scene);
+  const mode = scene.manualReveal ? 'manual' : scene.revealAt?.length ? 'timed' : 'auto';
+  const times = labels.map((_, i) => scene.revealAt?.[i] ?? 0);
+  const setTimes = (t: number[]) => onChange({ revealAt: t.map((x) => Math.max(0, round1(x))) });
+  const setMode = (m: string) => {
+    if (m === 'manual') onChange({ manualReveal: true });
+    else if (m === 'timed') onChange({ manualReveal: false, revealAt: scene.revealAt?.length ? scene.revealAt : evenReveal(labels.length, scene.duration) });
+    else onChange({ manualReveal: false, revealAt: undefined });
+  };
+  return (
+    <div className="rounded-md border border-line bg-bg p-2.5 text-[12.5px]" data-testid="reveal-editor">
+      <div className="mb-1.5 font-semibold">Show items one by one</div>
+      <select className="input" value={mode} onChange={(e) => setMode(e.target.value)} data-testid="reveal-mode">
+        <option value="auto">All together (default)</option>
+        <option value="timed">At set times (follows the timeline / voice)</option>
+        <option value="manual">On my key press</option>
+      </select>
+      <div className="mt-1.5 text-mute">
+        {mode === 'auto' && 'Items appear on their own animation timing.'}
+        {mode === 'timed' && 'Each item appears at the second you set, counted from the start of this scene. Play with a voice-over and use “Set to now” to catch the exact word.'}
+        {mode === 'manual' && 'Starts with nothing shown. Press Enter, ↓ or N (or the Reveal button) to show the next item while you speak, ↑ or B to hide the last. The scene waits for you instead of moving on by itself.'}
+      </div>
+      {mode === 'timed' && (
+        <div className="mt-2 flex flex-col gap-1.5">
+          {labels.map((l, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <span className="w-5 text-center font-mono text-[10px] text-mute">{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate">{l}</span>
+              <input type="number" min={0} max={scene.duration} step={0.1} className="input !w-[70px] !py-1" value={times[i]} onChange={(e) => setTimes(times.map((x, k) => (k === i ? Number(e.target.value) || 0 : x)))} aria-label={`Item ${i + 1} appears at (s)`} />
+              <span className="text-[11px] text-mute">s</span>
+              <button className="btn-ghost !px-1.5 !py-1 text-[11px]" disabled={now === undefined} title="Use the current playhead position in this scene" onClick={() => now !== undefined && setTimes(times.map((x, k) => (k === i ? now : x)))}>
+                Set to now
+              </button>
+            </div>
+          ))}
+          <button className="btn-ghost self-start text-[11px]" onClick={() => setTimes(evenReveal(labels.length, scene.duration))}>
+            Spread evenly
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function SceneInspector({ scene, onChange, compact, now }: { scene: Scene; onChange: Patch; compact?: boolean; now?: number }) {
   const v = scene.visual;
   const mediaVisual = ['product_image', 'screenshot', 'full_video', 'split_screen'].includes(v);
 
   const changeVisual = (visual: VisualType) => {
     const p: Partial<Scene> = { visual, animation: VISUAL_META[visual].defaultAnim };
+    if (scene.transition === LAYOUTS[scene.visual].defaultTransition) p.transition = LAYOUTS[visual].defaultTransition;
+    if (isNewLayout(visual) && !(scene.layoutData as Record<string, unknown> | undefined)?.[visual]) p.layoutData = { ...(scene.layoutData ?? {}), [visual]: blankLayoutData(visual) };
     if (visual === 'financial' && !scene.finance) p.finance = newFinance('break_even');
     if (visual === 'comparison' && !scene.comparison) p.comparison = { leftTitle: 'EXPECTATION', rightTitle: 'REALITY', rows: [{ id: uid(), label: '', left: '', right: '' }] };
     if (visual === 'timeline' && !scene.timeline) p.timeline = [{ id: uid(), date: '', title: '', detail: '', evidence: 'verified' }];
@@ -439,10 +530,14 @@ export default function SceneInspector({ scene, onChange, compact }: { scene: Sc
         <div className="grid grid-cols-2 gap-3">
           <Field label="Scene visual">
             <select className="input" value={scene.visual} onChange={(e) => changeVisual(e.target.value as VisualType)}>
-              {SELECT_VISUAL.map((o) => (
-                <option key={o.v} value={o.v}>
-                  {o.label}
-                </option>
+              {CATEGORIES.map((c) => (
+                <optgroup key={c.id} label={c.label}>
+                  {LAYOUT_LIST.filter((l) => l.category === c.id).map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.label}{l.isNew ? ' (new)' : ''}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </Field>
@@ -466,8 +561,11 @@ export default function SceneInspector({ scene, onChange, compact }: { scene: Sc
           </Field>
           <Field label="Transition in">
             <select className="input" value={scene.transition} onChange={(e) => onChange({ transition: e.target.value as TransitionStyle })}>
-              {['fade', 'slide', 'zoom', 'wipe', 'cut'].map((t) => (
-                <option key={t}>{t}</option>
+              {TRANSITIONS.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                  {LAYOUTS[v].transitions.includes(t) ? (t === LAYOUTS[v].defaultTransition ? ' (default)' : ' (suits)') : ''}
+                </option>
               ))}
             </select>
           </Field>
@@ -486,17 +584,7 @@ export default function SceneInspector({ scene, onChange, compact }: { scene: Sc
         <Field label="Source reference (shown on screen)">
           <input className="input" value={scene.source} onChange={(e) => onChange({ source: e.target.value })} placeholder="e.g. Company filing, Mar 2023" />
         </Field>
-        {revealCount(scene) > 0 && (
-          <label className="flex items-start gap-2 rounded-md border border-line bg-bg p-2.5 text-[12.5px]">
-            <input type="checkbox" className="mt-0.5 accent-[#F7D44A]" checked={!!scene.manualReveal} onChange={(e) => onChange({ manualReveal: e.target.checked })} />
-            <span>
-              <b>Reveal items manually</b>
-              <span className="block text-mute">
-                Starts with nothing shown. Press Enter, ↓ or N (or the Reveal button) to show the next item while you speak, ↑ or B to hide the last. The scene waits for you instead of moving on by itself.
-              </span>
-            </span>
-          </label>
-        )}
+        {revealCount(scene) > 0 && <RevealEditor scene={scene} onChange={onChange} now={now} />}
         {VISUAL_META[v].hint && <div className="text-[11.5px] text-mute">{VISUAL_META[v].hint}</div>}
       </Section>
 
@@ -552,6 +640,8 @@ export default function SceneInspector({ scene, onChange, compact }: { scene: Sc
           <MapEditor m={scene.map} onChange={(map) => onChange({ map })} />
         </Section>
       )}
+      <IssuesPanel scene={scene} />
+      {isNewLayout(v) && <NewLayoutEditor scene={scene} onChange={onChange} />}
       {v === 'big_number' && scene.bigNumber && (
         <Section title="Big number">
           <div className="grid grid-cols-3 gap-2">

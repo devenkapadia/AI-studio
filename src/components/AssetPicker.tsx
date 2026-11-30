@@ -45,7 +45,7 @@ export function useAllAssets(): { items: Item[]; refresh: () => void; loading: b
   }, [tick]);
   const items = useMemo<Item[]>(
     () => [
-      ...uploads.map((a) => ({ key: 'u:' + a.id, name: a.name, kind: a.kind, folder: a.folder, assetId: a.id, source: 'upload' as const })),
+      ...uploads.filter((a) => a.folder !== 'voice').map((a) => ({ key: 'u:' + a.id, name: a.name, kind: a.kind, folder: a.folder, assetId: a.id, source: 'upload' as const })),
       ...lib.map((l) => ({ key: 'l:' + l.url, name: l.name, kind: l.kind, folder: l.folder, url: l.url, source: 'library' as const })),
     ],
     [uploads, lib],

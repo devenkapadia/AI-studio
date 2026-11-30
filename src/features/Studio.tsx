@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Pause, Play, RotateCcw, SkipBack, Video } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Pause, Play, Plus, RotateCcw, SkipBack, Video } from 'lucide-react';
 import { useProject, useStore } from '@/store/useStore';
 import { getSeries } from '@/data/series';
 import { ReelCanvas } from '@/engine/Canvas';
 import { Stage } from '@/engine/Stage';
 import { usePlayer } from '@/engine/usePlayer';
+import { useVoiceAudio } from '@/engine/useVoiceAudio';
 import { fmtDuration } from '@/lib/format';
-import { totalDuration, VISUAL_META } from '@/lib/scenes';
+import { createScene, totalDuration, VISUAL_META } from '@/lib/scenes';
 import { Empty } from '@/components/ui';
 import SceneInspector from './SceneInspector';
+import AddSceneModal from './AddSceneModal';
+import VoiceTimeline from './VoiceTimeline';
 import { ResearchList } from './ResearchDesk';
 import type { Scene } from '@/types';
 
@@ -21,8 +24,10 @@ export default function Studio() {
   const setScenes = useStore((s) => s.setScenes);
   const navigate = useNavigate();
   const scenes = reel?.scenes ?? [];
-  const player = usePlayer(scenes, { loop: false });
+  const audio = useVoiceAudio(reel?.voice);
+  const player = usePlayer(scenes, { loop: false, audio });
   const [panel, setPanel] = useState<'edit' | 'research' | 'script'>('edit');
+  const [adding, setAdding] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
 
   // keyboard (only when not typing)
@@ -49,6 +54,16 @@ export default function Studio() {
   const def = getSeries(project.series);
   const scene = player.scene;
   const patch = (p: Partial<Scene>) => scene && setScenes(project.id, reel.id, scenes.map((s) => (s.id === scene.id ? { ...s, ...p } : s)));
+  /** New scene right after the one being edited; the player jumps to it. */
+  const addScene = (p: Partial<Scene>) => {
+    const s = createScene({ role: 'explanation', ...p });
+    const next = [...scenes];
+    next.splice(player.index + 1, 0, s);
+    setScenes(project.id, reel.id, next);
+    setAdding(false);
+    setPanel('edit');
+    setTimeout(() => player.goto(player.index + 1), 0);
+  };
 
   if (!scenes.length) {
     return (
@@ -118,6 +133,11 @@ export default function Studio() {
               <button className="btn" onClick={player.replay} title="Replay scene (R)">
                 <RotateCcw size={14} />
               </button>
+              {player.timed && (
+                <span className="rounded border border-line px-2 py-1 font-mono text-[11px] text-yellow" title="Items appear at the times set in the Scene panel">
+                  timed reveal {player.step}/{player.stepTotal}
+                </span>
+              )}
               {player.manual && (
                 <>
                   <button className="btn" onClick={player.unreveal} disabled={!player.step} title="Hide last item (↑)">
@@ -131,7 +151,10 @@ export default function Studio() {
               <span className="ml-2 font-mono text-xs text-mute">
                 {player.index + 1}/{player.count} · {Math.min(player.elapsed, scene?.duration ?? 0).toFixed(1)}s / {scene?.duration}s
               </span>
-              <Link className="btn ml-auto" to={`/project/${project.id}/reel/${reel.id}/record`}>
+              <button className="btn ml-auto" onClick={() => setAdding(true)} title="Add a scene after this one" data-testid="studio-add-scene">
+                <Plus size={14} /> Add scene
+              </button>
+              <Link className="btn" to={`/project/${project.id}/reel/${reel.id}/record`}>
                 <Maximize2 size={14} /> Full screen
               </Link>
             </div>
@@ -156,6 +179,7 @@ export default function Studio() {
               ))}
             </div>
           </div>
+          <VoiceTimeline project={project} reel={reel} player={player} audio={audio} />
         </div>
 
         {/* side panel */}
@@ -175,7 +199,7 @@ export default function Studio() {
             ))}
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
-            {panel === 'edit' && scene && <SceneInspector scene={scene} onChange={patch} />}
+            {panel === 'edit' && scene && <SceneInspector scene={scene} onChange={patch} now={Math.round(player.elapsed * 10) / 10} />}
             {panel === 'research' && (
               <div className="pt-4">
                 <ResearchList project={project} compact onUseSource={(t) => patch({ source: t })} />
@@ -197,6 +221,7 @@ export default function Studio() {
           </div>
         </div>
       </div>
+      {adding && <AddSceneModal series={project.series} onAdd={addScene} onClose={() => setAdding(false)} />}
     </div>
   );
 }

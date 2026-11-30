@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUp, BookOpen, ClipboardCopy, Clapperboard, Copy, FileJson, GripVertical, Plus, RotateCcw, Save, Trash2, Video, Wand2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, BookOpen, ClipboardCopy, Clapperboard, Copy, FileJson, GripVertical, Plus, RotateCcw, Save, Sparkles, Trash2, Video, Wand2 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { getSeries } from '@/data/series';
 import { Field, Modal } from '@/components/ui';
 import { createScene, ROLE_LABEL, totalDuration, VISUAL_META } from '@/lib/scenes';
+import AddSceneModal from './AddSceneModal';
 import { JSON_EXAMPLE, PARAGRAPH_EXAMPLE, parseParagraph, parseScriptJson, scenesToJson } from '@/lib/scriptParser';
 import { fmtDuration, words } from '@/lib/format';
 import { download } from '@/lib/backup';
@@ -13,6 +14,7 @@ import SceneInspector from './SceneInspector';
 import { ReelCanvas } from '@/engine/Canvas';
 import { Stage } from '@/engine/Stage';
 import { ResearchList } from './ResearchDesk';
+import AiDirector from './AiDirector';
 
 export default function ScriptEditor({ project, reel, onSelectReel }: { project: Project; reel: Reel; onSelectReel: (id: string) => void }) {
   const setScenes = useStore((s) => s.setScenes);
@@ -24,7 +26,7 @@ export default function ScriptEditor({ project, reel, onSelectReel }: { project:
 
   const scenes = reel.scenes;
   const [selId, setSelId] = useState<string | undefined>(scenes[0]?.id);
-  const [modal, setModal] = useState<null | 'import' | 'templates' | 'saveTpl' | 'add'>(null);
+  const [modal, setModal] = useState<null | 'import' | 'templates' | 'saveTpl' | 'add' | 'ai'>(null);
   const [showResearch, setShowResearch] = useState(false);
   const [replay, setReplay] = useState(0);
   const dragFrom = useRef<number | null>(null);
@@ -83,6 +85,9 @@ export default function ScriptEditor({ project, reel, onSelectReel }: { project:
           {scenes.length} scenes · {fmtDuration(dur)} · {spokenWords} spoken words
         </span>
         <div className="ml-auto flex flex-wrap gap-2">
+          <button className="btn !border-yellow/60 !text-yellow" onClick={() => setModal('ai')} data-testid="open-ai-director" title="Turn a full paragraph into a sequence of directed scenes">
+            <Sparkles size={14} /> AI SCRIPT DIRECTOR
+          </button>
           <button className="btn" onClick={() => setModal('import')}>
             <FileJson size={14} /> Import / paste
           </button>
@@ -232,6 +237,20 @@ export default function ScriptEditor({ project, reel, onSelectReel }: { project:
         )}
       </div>
 
+      {modal === 'ai' && (
+        <AiDirector
+          project={project}
+          reelId={reel.id}
+          existing={scenes.length}
+          onClose={() => setModal(null)}
+          onApply={(newScenes, title, mode) => {
+            commit(mode === 'replace' ? newScenes : [...scenes, ...newScenes]);
+            if (title) updateReel(project.id, reel.id, { scriptTitle: title });
+            setSelId(newScenes[0]?.id);
+            setModal(null);
+          }}
+        />
+      )}
       {modal === 'import' && (
         <ImportModal
           existing={scenes.length}
@@ -263,26 +282,7 @@ export default function ScriptEditor({ project, reel, onSelectReel }: { project:
         </Modal>
       )}
       {modal === 'saveTpl' && <SaveTemplate onClose={() => setModal(null)} onSave={(n) => (saveTemplate(n, scenes, project.series), setModal(null))} defaultName={`${def.name} — ${reel.title}`} />}
-      {modal === 'add' && (
-        <Modal title="Add scene" onClose={() => setModal(null)} wide>
-          <div className="label mb-2">{def.name} visual templates</div>
-          <div className="mb-5 grid grid-cols-4 gap-2">
-            {def.visualTemplates.map((t) => (
-              <button key={t.id} className="btn !justify-start !py-3 text-left" onClick={() => add(t.make())}>
-                {t.label}
-              </button>
-            ))}
-          </div>
-          <div className="label mb-2">Any scene type</div>
-          <div className="grid grid-cols-4 gap-2">
-            {(Object.keys(VISUAL_META) as (keyof typeof VISUAL_META)[]).map((v) => (
-              <button key={v} className="btn !justify-start !py-3 text-left" onClick={() => add({ visual: v, role: v.startsWith('face') ? 'hook' : 'explanation' })}>
-                {VISUAL_META[v].label}
-              </button>
-            ))}
-          </div>
-        </Modal>
-      )}
+      {modal === 'add' && <AddSceneModal series={project.series} onAdd={(p) => add(p)} onClose={() => setModal(null)} />}
     </div>
   );
 }
@@ -406,7 +406,7 @@ function ImportModal({ existing, firstFace, onClose, onApply }: { existing: numb
               </div>
             )}
             <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
-              Per scene: <code>text</code> (spoken), <code>onScreen</code>, <code>type</code> (hook, explanation, question…), <code>visual</code> (face_camera, product_image, animated_text, graph…), <code>animation</code>, <code>duration</code>, <code>direction</code>, <code>highlights</code>, <code>source</code>, <code>image</code>.
+              Per scene: <code>text</code> (spoken), <code>onScreen</code>, <code>type</code> (hook, explanation, question…), <code>visual</code> (any of the 30 layouts; the Layout gallery shows each one's data), <code>animation</code>, <code>transition</code>, <code>duration</code>, <code>direction</code>, <code>highlights</code>, <code>source</code>, <code>image</code>. Structured layouts take an object named after the layout (e.g. <code>funnel</code>, <code>rating</code>, <code>claim</code>).
             </p>
           </div>
         </div>
