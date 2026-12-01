@@ -1,0 +1,102 @@
+{
+  "capturedFrom": "studio @ e86f81f",
+  "layouts": 30,
+  "files": [
+    {
+      "file": "system-prompt.txt",
+      "bytes": 45253,
+      "lines": 363,
+      "sha256": "0328348740e577b83facdee0a18fe851af1621347708b5e3afd8c32c3f619753"
+    },
+    {
+      "file": "instructions-doc-slice.txt",
+      "bytes": 17038,
+      "lines": 165,
+      "sha256": "3cf8fff83278f19f08036b46f026071aa49c5c8659953e9757ae5eb3159e360c"
+    },
+    {
+      "file": "layout-catalog.txt",
+      "bytes": 27578,
+      "lines": 191,
+      "sha256": "205d4a9bbd87bc3940fb66fd4bd829ee8020ceff298ae72c0220926f4b7a8670"
+    },
+    {
+      "file": "layout-quickref.md",
+      "bytes": 3170,
+      "lines": 32,
+      "sha256": "a4f21452f4d041a8476fe804a31978e89600e467106a4c4c5c5f12d2b52f3c4e"
+    },
+    {
+      "file": "animations-transitions.txt",
+      "bytes": 500,
+      "lines": 3,
+      "sha256": "f04413b4ab7d67aaed53c96bcea1e6744455ce1882fb9a0cca9252af230b37c8"
+    },
+    {
+      "file": "series-brief-reality-check.txt",
+      "bytes": 1220,
+      "lines": 15,
+      "sha256": "2cc8a60c095f27a9d8a86b5c201cf541f73fcfc20f6c2365f2db7169a3a41295"
+    },
+    {
+      "file": "series-brief-found-abroad.txt",
+      "bytes": 947,
+      "lines": 13,
+      "sha256": "db7f85ddda796e2b6e8f33fb9833173f63cd3a65b49cb7cc3a645bf5448c6203"
+    },
+    {
+      "file": "series-brief-supplier.txt",
+      "bytes": 589,
+      "lines": 10,
+      "sha256": "cce47d4027775193d1e10f149bd10be660655a491ea57825fe6cbdfa15906f52"
+    },
+    {
+      "file": "series-brief-autopsy.txt",
+      "bytes": 1017,
+      "lines": 14,
+      "sha256": "2db874dc715fcdf06f833a1113b0c0388e10772a97ef7ec64b312ec2ed778c0d"
+    },
+    {
+      "file": "series-brief-bengaluru.txt",
+      "bytes": 890,
+      "lines": 14,
+      "sha256": "8d128586737439645b508f7e529d8dcf07102d7f1260cb6c67bf040c87cdc48a"
+    },
+    {
+      "file": "series-brief-boring.txt",
+      "bytes": 937,
+      "lines": 14,
+      "sha256": "012672439e8961ae768a202415254e7b12a425d3fcdc7d4552cc1d1cfbd00189"
+    },
+    {
+      "file": "user-direct.txt",
+      "bytes": 1874,
+      "lines": 31,
+      "sha256": "894bddb6bf59ea51c92664dbca912f3a8ab5e5c925ee115f03cb456b2fe8e5d7"
+    },
+    {
+      "file": "user-scene.txt",
+      "bytes": 2157,
+      "lines": 38,
+      "sha256": "690fff6bb227d9b016415f8c44b3f5ec15abfc21106490bbae7e8aea567d78d1"
+    },
+    {
+      "file": "user-repair.txt",
+      "bytes": 1865,
+      "lines": 29,
+      "sha256": "adbcfd3fa0dae337c878c76d5776e47963e024dca91c6c5f905ababe38c7a693"
+    },
+    {
+      "file": "json-retry.txt",
+      "bytes": 135,
+      "lines": 1,
+      "sha256": "12aa30fd2698f1be569aae60ebbf3f228f98f661be0d6a8f01bed7656c4f707a"
+    },
+    {
+      "file": "layout-ids.json",
+      "bytes": 468,
+      "lines": 32,
+      "sha256": "8b0150850e3a329c7ebe383c546232a126b22bee47889558eb458d05e65dd387"
+    }
+  ]
+}

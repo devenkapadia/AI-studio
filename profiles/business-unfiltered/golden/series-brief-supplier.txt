@@ -1,0 +1,10 @@
+Name: Let's Talk to the Supplier
+Purpose: Investigate sourcing, manufacturing and actual supplier economics.
+Tone: Direct, practical, transparent.
+Typical hooks: Maine supplier se seedha pooch liya: asli rate kya hai?
+Story beats:
+1. Hook — What I asked the supplier. (usually Face camera)
+2. The conversation — Chat / call screenshots. (usually Screenshot)
+3. The quotation — Unit price at 100 / 500 / 1,000. (usually Financial calculation)
+4. Red flags — Promises vs. quote. (usually List / factors)
+5. Takeaway — What this means for the business. (usually Verdict / scorecard)

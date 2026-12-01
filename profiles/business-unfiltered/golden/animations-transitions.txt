@@ -1,0 +1,2 @@
+fade_slide (Fade & slide), word_reveal (Word-by-word reveal), typewriter (Typewriter), keyword_highlight (Keyword highlight), number_counter (Number counter), split_reveal (Split-screen reveal), zoom_in (Zoom-in), documentary_fade (Documentary fade), timeline (Timeline animation), comparison (Animated comparison), graph (Graph animation), sequence (Sequence (step by step)), pop (Pop-in), stack (Stack build), radial (Radial spin-in), wipe_compare (Side-by-side sweep)
+fade, slide, zoom, wipe, cut

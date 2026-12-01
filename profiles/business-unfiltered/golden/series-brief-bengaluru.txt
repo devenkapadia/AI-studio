@@ -1,0 +1,14 @@
+Name: Bengaluru Test
+Purpose: Evaluate whether a business idea can work in Bengaluru.
+Tone: Practical, local, numbers-first.
+Typical hooks: Kya ye business Bengaluru mein actually chal sakta hai?
+Story beats:
+1. Hook — Can this business actually work in Bengaluru? (usually Face camera)
+2. The opportunity — What is the idea? (usually Product image)
+3. Potential customers — Who would buy this? (usually List / factors)
+4. Existing competition — Who is already doing this here? (usually Comparison)
+5. Willingness to pay — Local price comparison. (usually Comparison)
+6. Startup costs — Investment breakdown. (usually Financial calculation)
+7. Operating expenses — Monthly expense breakdown. (usually Financial calculation)
+8. Potential profitability — Break-even. (usually Financial calculation)
+9. Feasibility verdict — Scorecard + verdict. (usually Verdict / scorecard)

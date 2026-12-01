@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test:layouts": "node scripts/run.mjs test-layouts",
     "test:ai": "node scripts/run.mjs test-ai",
+    "test:profiles": "node scripts/run.mjs test-profiles",
     "eval:ai": "node scripts/run.mjs eval-ai"
   },
   "dependencies": {

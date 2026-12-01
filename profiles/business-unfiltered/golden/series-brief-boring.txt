@@ -1,0 +1,14 @@
+Name: The Boring Business Series
+Purpose: Explore businesses that are not glamorous or viral but may have interesting economics.
+Tone: Deadpan, curious, quietly impressed.
+Typical hooks: Is business ke baare mein koi reel nahi banata. Lekin numbers interesting hain.
+Story beats:
+1. Hook — Nobody makes Instagram reels about this business. (usually Animated text)
+2. What the business does — Behind-the-scenes operations. (usually Product image)
+3. Who pays — The customer. (usually List / factors)
+4. Customer acquisition — How it finds customers. (usually List / factors)
+5. Infrastructure — Equipment and machinery. (usually Product image)
+6. Investment & operating costs — Cost breakdown. (usually Financial calculation)
+7. Revenue model — How it earns. (usually Graph)
+8. Profitability & scalability — Margins and scale. (usually Financial calculation)
+9. Why it deserves attention — Close. (usually Animated text)

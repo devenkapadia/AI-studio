@@ -1,0 +1,14 @@
+Name: Business Autopsy
+Purpose: Investigate businesses that failed and explain the actual reasons behind their failure.
+Tone: Measured, documentary, evidence-first. Separate facts from interpretation.
+Typical hooks: Is company ne crores raise kiye. Phir bhi band ho gayi. Kyun?
+Story beats:
+1. Hook — This business raised millions but still failed. (usually Big number)
+2. Introduce the company — Who they were. (usually Product image)
+3. Business model — How it was supposed to make money. (usually List / factors)
+4. Growth — The rise. (usually Timeline)
+5. What went wrong? — The turning point. (usually Timeline)
+6. Financial & operational problems — Numbers — verified only. (usually Financial calculation)
+7. Competition & market conditions — Who and what they were up against. (usually Comparison)
+8. Why it ultimately failed — Failure factors. Mark which are reported vs your analysis. (usually List / factors)
+9. Lessons — For someone starting a similar business. (usually List / factors)

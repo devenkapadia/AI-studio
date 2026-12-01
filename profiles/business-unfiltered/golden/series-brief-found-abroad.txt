@@ -1,0 +1,13 @@
+Name: Found Abroad
+Purpose: Discover businesses operating in other countries that could inspire opportunities in India.
+Tone: Curious, observational, analytical.
+Typical hooks: Maine [country] mein ek interesting business dekha. Kya India mein ye chalega?
+Story beats:
+1. Hook — I found an interesting business in [country]. (usually Face camera)
+2. Show the product / business — Product or website footage. (usually Product image)
+3. What they actually sell — Strip away the marketing. (usually Animated text)
+4. How the business makes money — Revenue model diagram. (usually List / factors)
+5. Why it works in that market — Market conditions that make it work. (usually Comparison)
+6. Does India have similar demand? — Demand signals in India. (usually Comparison)
+7. What would need to change — Adaptation for India. (usually List / factors)
+8. Opportunity and risks — Final opportunity assessment. (usually Verdict / scorecard)

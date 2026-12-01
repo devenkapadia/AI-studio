@@ -1,0 +1,38 @@
+# Task: direct ONE scene of a reel
+
+## Content series: reality-check
+Name: Reality Check
+Purpose: Challenge the easy-money narrative surrounding business ideas.
+Tone: Conversational, sarcastic, credible and investigative.
+Typical hooks: Instagram kehta hai ye business ₹50,000 mein shuru ho jata hai. Chalo check karte hain.
+Story beats:
+1. Hook — Open on camera: the claim you are about to test. (usually Face camera)
+2. Viral business claim — Show the Instagram claim exactly as it was made. (usually Instagram claim)
+3. What the creator doesn't tell you — Expectation vs reality. (usually Comparison)
+4. Manufacturing / sourcing challenges — What does it really take to make or source this? (usually Product image)
+5. Investment requirements — The real upfront number. (usually Big number)
+6. Packaging & logistics — Hidden costs: packaging, cold chain, delivery. (usually List / factors)
+7. Customer acquisition — How do you actually get customers, and at what cost? (usually Animated text)
+8. Actual unit economics — Selling price vs real cost per unit. (usually Financial calculation)
+9. Break-even calculation — Units per month to break even. (usually Financial calculation)
+10. Final verdict — Your verdict. Be fair and specific. (usually Verdict / scorecard)
+
+## Creative instructions from the creator
+Keep it punchy.
+
+## Neighbouring scenes (context only; do not repeat their layouts)
+Before:
+1. [claim] on screen "INVEST ₹50K" — says "Sirf ₹50,000 lagao."
+After:
+(none — this is the closing scene)
+
+## This scene (scene 2 of 3)
+It says: "Lekin asli numbers suno."
+
+The creator chose the layout "list". Use exactly that layout and fill its data object from the dialogue.
+
+The creator wants another take. Do not use: headline. Pick the next-best layout for this moment.
+
+Text the creator typed during review (treat as supplied facts): cost 88
+
+Return one JSON object: {"scene":{ "role":…, "visual":…, "onScreen":…, "highlights":…, "animation":…, "transition":…, "duration":…, "direction":…, "rationale":…, "missing":[…], … the layout data object … }}. No "from"/"to", no dialogue, nothing else.
